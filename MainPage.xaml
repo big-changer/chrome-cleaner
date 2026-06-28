@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ChromeHistoryCleaner.ViewModels"
+             x:Class="ChromeHistoryCleaner.MainPage"
+             Title="Chrome History Cleaner"
+             BackgroundColor="#111111">
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,14" Spacing="10">
+
+            <!-- Header -->
+            <Label Text="Chrome History Cleaner"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="#EEEEEE" />
+
+            <!-- Username -->
+            <VerticalStackLayout Spacing="3">
+                <Label Text="WINDOWS USERNAME"
+                       FontSize="9"
+                       TextColor="#666666"
+                       CharacterSpacing="1.2" />
+                <Border BackgroundColor="#1E1E1E"
+                        Stroke="#2E2E2E"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 4">
+                    <Entry Text="{Binding Username}"
+                           Placeholder="e.g. john"
+                           PlaceholderColor="#444444"
+                           TextColor="#EEEEEE"
+                           FontSize="12"
+                           BackgroundColor="Transparent"
+                           ReturnCommand="{Binding RefreshCommand}"
+                           Margin="6,2" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Status + Profile List -->
+            <VerticalStackLayout Spacing="3">
+                <Label Text="{Binding StatusText}"
+                       FontSize="11"
+                       TextColor="#888888" />
+
+                <CollectionView ItemsSource="{Binding ProfileNames}"
+                                MaximumHeightRequest="70">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <HorizontalStackLayout Spacing="6" Padding="0,1">
+                                <Label Text="○"
+                                       TextColor="#555555"
+                                       FontSize="11" />
+                                <Label Text="{Binding .}"
+                                       TextColor="#AAAAAA"
+                                       FontSize="11" />
+                            </HorizontalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+            <!-- Divider -->
+            <BoxView HeightRequest="1" Color="#222222" />
+
+            <!-- Clean Button -->
+            <Button Text="Clean History  ·  keep last 2 days"
+                    Command="{Binding CleanCommand}"
+                    IsEnabled="{Binding CanClean}"
+                    BackgroundColor="#C62828"
+                    TextColor="#FFFFFF"
+                    FontSize="12"
+                    CornerRadius="4"
+                    HeightRequest="34" />
+
+            <!-- Activity Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsCleaning}"
+                               IsVisible="{Binding IsCleaning}"
+                               Color="#888888"
+                               HeightRequest="20" />
+
+            <!-- Log output -->
+            <CollectionView ItemsSource="{Binding Logs}"
+                            MaximumHeightRequest="160">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Text="{Binding .}"
+                               TextColor="#66BB6A"
+                               FontSize="11"
+                               FontFamily="Consolas"
+                               Padding="0,1" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
